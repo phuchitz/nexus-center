@@ -1,11 +1,11 @@
 import express, { Router, type Request, type Response } from 'express';
-import { register, login } from '../controllers/authController';
+import { register, login } from '../controllers/authController.js';
 import passport from 'passport';
 
 const router: Router = express.Router();
 
-router.post('/register', (req: Request, res: Response)=>{});
-router.post('/login', (req: Request, res: Response)=>{});
+router.post('/register', register);
+router.post('/login', login);
 
 // Google Auth
 router.get('/google', passport.authenticate('google', {
